@@ -1,7 +1,7 @@
 ---
 services:
   db:
-    image: ruthikrampalli/pyapp:db_image
+    image: ruthikrampalli/libraryapp:db_image
     deploy:
       replicas: 1
     ports:
@@ -10,7 +10,7 @@ services:
       - mynetwork
 
   auth_service:
-    image: ruthikrampalli/pyapp:auth_image
+    image: ruthikrampalli/libraryapp:auth_image
     deploy:
       replicas: 2
     ports:
@@ -21,7 +21,7 @@ services:
       - db
 
   book_service:
-    image: ruthikrampalli/pyapp:book_image
+    image: ruthikrampalli/libraryapp:book_image
     deploy:
       replicas: 2
     ports:
@@ -32,7 +32,7 @@ services:
       - db
 
   borrow_service:
-    image: ruthikrampalli/pyapp:borrow_image
+    image: ruthikrampalli/libraryapp:borrow_image
     deploy:
       replicas: 2
     ports:
@@ -43,7 +43,7 @@ services:
       - db
 
   frontend:
-    image: ruthikrampalli/pyapp:frontend
+    image: ruthikrampalli/libraryapp:frontend
     deploy:
       replicas: 2
     ports:
